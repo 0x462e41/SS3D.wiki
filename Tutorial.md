@@ -8,9 +8,10 @@ as a coloring method when viewing the SUMO-1 pdb structure.
 
 The structure of both proteins are present in the PDB data bank at:
 [1ubq(Ub)](https://www.rcsb.org/structure/1ubq) and [1a5r(SUMO-1)](https://www.rcsb.org/structure/1a5r).
-Download the structure as PDB format and also fasta sequence of the two proteins.
+Download the structure as PDB format, using the "Download Files" button at the top of the
+page.
 
-# Preparing the file
+# Processing the pdb - RMSD
 
 Looking at the ``1a5r.pdb`` file, we can see that there are 10 different models to
 represent SUMO-1. We can remove the models from 2 to 10 to facilitate our visualization,
@@ -19,7 +20,24 @@ leaving only the first model present in the file using a text editor.
 Now, we need to align the tertiary structure of the proteins, and remove disordered and
 high RMSD portions of the proteins. There are many ways to accomplish that, but for this
 tutorial we used the Matchmaker tool from Chimera software.
-[[/images/rmsd_1.jpg|ALT TEXT]]
+
+At the N-terminus, there is a highly disordered portion in SUMO-1, between the GLY-1 and
+TYR21. This portion is marked in green in the image below:
+
+[[/images/rmsd_1.jpg|ALT N-terminus]]
+
+At the C-terminus, we can observe another disordered portion in both proteins, being
+between Val101 and GLU93 in SUMO-1 and between GLY76 and ARG72 in Ub. Those portions are
+marked in green in the image below:
+
+[[/images/rmsd_2.jpg|ALT C-terminus]]
+
+Using a text editor, remove all residues mentioned above, and you should have an align
+like the one in the image below:
+
+[[/images/rmsd_3.jpg|ALT Final result]]
+
+# Processing the pdb - Sequence alignment
 
 We need to align the primary structure of the proteins, and remove the gaps from the pdb file
 There are many online tools to do so, but for this tutorial we are going to use the
