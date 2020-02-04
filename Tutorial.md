@@ -35,7 +35,7 @@ marked in green in the image below:
 Using a text editor, remove all residues mentioned above, and you should have an align
 like the one in the image below:
 
-[[/images/rmsd_3.jpg|ALT Final result]]
+[[/images/rmsd_final.jpg|ALT Final result]]
 
 # Processing the pdb - Sequence alignment
 
