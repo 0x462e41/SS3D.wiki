@@ -19,7 +19,7 @@ leaving only the first model present in the file using a text editor.
 Now, we need to align the tertiary structure of the proteins, and remove disordered and
 high RMSD portions of the proteins. There are many ways to accomplish that, but for this
 tutorial we used the Matchmaker tool from Chimera software.
-[[/images/rmsd_1.png|ALT TEXT]]
+[[/images/rmsd_1.jpg|ALT TEXT]]
 
 We need to align the primary structure of the proteins, and remove the gaps from the pdb file
 There are many online tools to do so, but for this tutorial we are going to use the
