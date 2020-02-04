@@ -6,13 +6,35 @@ as a coloring method when viewing the SUMO-1 pdb structure.
 
 # Getting the structure files
 
-The sctructure of both proteins are present in the PDB databank at:
+The structure of both proteins are present in the PDB data bank at:
 [1ubq(Ub)](https://www.rcsb.org/structure/1ubq) and [1a5r(SUMO-1)](https://www.rcsb.org/structure/1a5r).
 Download the structure as PDB format and also fasta sequence of the two proteins.
 
-# Preparing the pdb
+# Preparing the file
 
-Now, open both pdb files using using a text editor, and delete all the l
+Looking at the ``1a5r.pdb`` file, we can see that there are 10 different models to
+represent SUMO-1. We can remove the models from 2 to 10 to facilitate our visualization,
+leaving only the first model present in the file using a text editor.
+
+Now, we need to align the tertiary structure of the proteins, and remove disordered and
+high RMSD portions of the proteins. There are many ways to accomplish that, but for this
+tutorial we used the Matchmaker tool from Chimera software.
+[[/images/rmsd_1.png|ALT TEXT]]
+
+We need to align the primary structure of the proteins, and remove the gaps from the pdb file
+There are many online tools to do so, but for this tutorial we are going to use the
+EMBOSS Needle, accessible [here](https://www.ebi.ac.uk/Tools/psa/emboss_needle/).
+
+1. Open the link above;
+2. For the first protein, click in browse and choose the downloaded fasta file ``1a5r.fasta.txt``,
+   and then click in open;
+3. For the second protein, click in browse and choose the downloaded fasta file ``1ubq.fasta.txt``,
+   and then click in open;
+4. At the end of the page, click in Submit, and wait until the job is finished by the
+   server;
+5. We can see that two gaps are present, one at the beginning and other at the end of the
+   sequence. To align the pdb file, we need to remove from ``1a5r.pdb`` the  GLY-1 to the
+   TYR21, and the HIS98 to the VAL101.
 
 # Running the SS3D analysis
 
