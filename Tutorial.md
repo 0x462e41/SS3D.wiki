@@ -4,6 +4,10 @@ ubiquitin-related modifier protein (SUMO-1) and the ubiquitin protein (Ub).
 At the end, we will be able to use the SS3D output to generate a matrix and also using
 as a coloring method when viewing the SUMO-1 pdb structure.
 
+> Note: Along with the code, there is a folder called "tutorial". It contains the processed
+  and renumbered pdb files, allowing them to be sent immediately for SS3D analysis, skipping
+  the processing steps.
+
 # Getting the structure files
 
 The structure of both proteins are present in the PDB data bank at:
@@ -92,9 +96,6 @@ There is just one more step before we be able to run SS3D, and that is to align 
 indexes after we had removed some residues. It is important because the program uses the
 index to pair the residues. One tool to accomplish is present in [Gromacs](http://www.gromacs.org/),
 the ``-resnr`` parameter present in ``editconf`` module.
-
-> Note: Along with the code, there is a folder called "tutorial". It contains the pdb
-  files processed and renumbered, alowing it to right away be sent to the SS3D analysis.
 
 # Running the SS3D analysis
 
