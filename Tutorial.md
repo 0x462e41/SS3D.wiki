@@ -110,13 +110,13 @@ possible to normalize the SS3D values to a 0-1 scale.
 
 # Generating a matrix visualization
 
-Simple and yet very useful, generate a contact matrix, using the SS3D value as a coloring
-method is a good start. Using the first two column as the coordinate to the points, and
-the third mapped to a color scale, you should get a plot like the one below:
+Simple and yet very useful, generating a contact matrix, using the SS3D value as a coloring
+method, is a good start. Using the first two column as the coordinate of the points and
+the third mapped to a color scale, you should obtain a plot like the one below:
 
 [[/images/plot_ss3d_matrix.jpg|ALT SS3D]]
 
-A quick way to mirror this matrix, is using the ``-dup`` parameter as long with the
+A quick way to mirror this array is to use the -dup parameter in conjunction with the
 previous command:
 
 ```sh
@@ -128,4 +128,4 @@ ss3d_1a5r_comp_1ubq.xvg -dup
 
 # Mapping the score value to the B-factor
 
-foo foo bar
+
