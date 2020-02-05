@@ -39,15 +39,31 @@ like the one in the image below:
 
 # Processing the pdb - Sequence alignment
 
-We need to align the primary structure of the proteins, and remove the gaps from the pdb file
-There are many online tools to do so, but for this tutorial we are going to use the
+First step is to extract a fasta file from our edited pdb files. In the internet you can
+easily find online server that do this, or you can utilize some script available
+[here](https://github.com/kad-ecoli/pdb2fasta).
+
+You should get this output for the SUMO-1 protein:
+
+>   >1a5r | chain A | 71 aa
+>   IKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELG
+>   MEEEDVIEVYQ
+
+And this for the Ub protein:
+
+```
+>1ubq | chain A | 71 aa
+MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYN
+IQKESTLHLVL
+```
+
+We now need to align the primary structure of the proteins to remove the gaps from the pdb file.
+There are also many online tools to do so, but for this tutorial we are going to use the
 EMBOSS Needle, accessible [here](https://www.ebi.ac.uk/Tools/psa/emboss_needle/).
 
 1. Open the link above;
-2. For the first protein, click in browse and choose the downloaded fasta file ``1a5r.fasta.txt``,
-   and then click in open;
-3. For the second protein, click in browse and choose the downloaded fasta file ``1ubq.fasta.txt``,
-   and then click in open;
+2. For the first protein, paste the fasta of the SUMO-1 protein (1a5r);
+3. For the second protein, paste the fasta of the Ub protein (1ubq);
 4. At the end of the page, click in Submit, and wait until the job is finished by the
    server;
 5. We can see that two gaps are present, one at the beginning and other at the end of the
