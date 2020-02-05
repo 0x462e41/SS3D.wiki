@@ -14,12 +14,12 @@ page.
 # Processing the pdb - RMSD
 
 Looking at the ``1a5r.pdb`` file, we can see that there are 10 different models to
-represent SUMO-1. We can remove the models from 2 to 10 to facilitate our visualization,
+represent SUMO-1. We can remove the models from 2 to 10 for easy viewing,
 leaving only the first model present in the file using a text editor.
 
 Now, we need to align the tertiary structure of the proteins, and remove disordered and
-high RMSD portions of the proteins. There are many ways to accomplish that, but for this
-tutorial we used the Matchmaker tool from Chimera software.
+high RMSD portions of the proteins. There are several ways to achieve this, but for this
+tutorial, we use the Matchmaker tool from Chimera software.
 
 At the N-terminus, there is a highly disordered portion in SUMO-1, between the GLY-1 and
 TYR21. This portion is marked in green in the image below:
@@ -32,7 +32,7 @@ marked in green in the image below:
 
 [[/images/rmsd_2.jpg|ALT C-terminus]]
 
-Using a text editor, remove all residues mentioned above, and you should have an align
+Using a text editor, remove all residues mentioned above, and you should get an alignment
 like the one in the image below:
 
 [[/images/rmsd_final.jpg|ALT Final result]]
@@ -67,14 +67,40 @@ EMBOSS Needle, accessible [here](https://www.ebi.ac.uk/Tools/psa/emboss_needle/)
 2. For the first protein, paste the fasta of the SUMO-1 protein (1a5r);
 3. For the second protein, paste the fasta of the Ub protein (1ubq);
 4. At the end of the page, click in Submit, and wait until the job is finished by the
-   server;
-5. We can see that two gaps are present, one at the beginning and other at the end of the
-   sequence. To align the pdb file, we need to remove from ``1a5r.pdb`` the  GLY-1 to the
-   TYR21, and the HIS98 to the VAL101.
+   server.
+
+You should get a result like this:
+
+```
+1a5r               1 --IKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQ     48
+                       |.:|.:  ....|..:|:.:..::.:|.....::|:|.:..|.:|.|:
+1ubq               1 MQIFVKTL--TGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGK     48
+
+1a5r              49 RIADNHTPKELGMEEEDVIEVYQ     71
+                     ::.|..|..:..:::|..:.:..
+1ubq              49 QLEDGRTLSDYNIQKESTLHLVL     71
+```
+
+We can see that two gaps are present, one at the very beginning and the other a little further in
+the sequence, but also at the beginning. To align the pdb file, we need to remove MET1 and
+GLN2 from ``1ubq.pdb``, and GLY28 and GLN29 from ``1a5r.pdb``.
+
+# Processing the pdb - Aligning indexes
+
+There is just one more step before we be able to run SS3D, and that is to align the
+indexes after we had removed some residues. It is important because the program uses the
+index to pair the residues. One tool to accomplish is present in Gromacs, the ``-resnr``
+parameter present in ``editconf`` module.
 
 # Running the SS3D analysis
 
-foo foo bar
+To run the SS3D calculation with the default options, type the following command when
+inside the folder:
+
+```sh
+./ss3d -a 1a5r_processed_renumbered.pdb -b 1ubq_processed_renumbered.pdb -o
+ss3d_1a5r_comp_1ubq.xvg
+```
 
 # Generating a matrix visualization
 
