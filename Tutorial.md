@@ -45,9 +45,11 @@ easily find online server that do this, or you can utilize some script available
 
 You should get this output for the SUMO-1 protein:
 
->   >1a5r | chain A | 71 aa
->   IKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELG
->   MEEEDVIEVYQ
+```
+>1a5r | chain A | 71 aa
+IKLKVIGQDSSEIHFKVKMTTHLKKLKESYCQRQGVPMNSLRFLFEGQRIADNHTPKELG
+MEEEDVIEVYQ
+```
 
 And this for the Ub protein:
 
