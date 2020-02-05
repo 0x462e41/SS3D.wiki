@@ -40,7 +40,7 @@ like the one in the image below:
 # Processing the pdb - Sequence alignment
 
 First step is to extract a fasta file from our edited pdb files. In the internet you can
-easily find online server that do this, or you can utilize some script available
+easily find online server that do this, or you can use some script available
 [here](https://github.com/kad-ecoli/pdb2fasta).
 
 You should get this output for the SUMO-1 protein:
@@ -66,7 +66,7 @@ EMBOSS Needle, accessible [here](https://www.ebi.ac.uk/Tools/psa/emboss_needle/)
 1. Open the link above;
 2. For the first protein, paste the fasta of the SUMO-1 protein (1a5r);
 3. For the second protein, paste the fasta of the Ub protein (1ubq);
-4. At the end of the page, click in Submit, and wait until the job is finished by the
+4. At the end of the page, click in "Submit", and wait until the job is finished by the
    server.
 
 You should get a result like this:
@@ -102,9 +102,29 @@ inside the folder:
 ss3d_1a5r_comp_1ubq.xvg
 ```
 
+As output, the SS3D software generates a text file with three columns, the first
+two being the indexes of the two Cα atoms in contact, and the third corresponding to the
+SS3D value between the two proteins. Smaller SS3D values indicate a lower similarity,
+and larger values correspond to a higher similarity around the particular contact. It is also
+possible to normalize the SS3D values to a 0-1 scale.
+
 # Generating a matrix visualization
 
-foo foo bar
+Simple and yet very useful, generate a contact matrix, using the SS3D value as a coloring
+method is a good start. Using the first two column as the coordinate to the points, and
+the third mapped to a color scale, you should get a plot like the one below:
+
+[[/images/plot_ss3d_matrix.jpg|ALT SS3D]]
+
+A quick way to mirror this matrix, is using the ``-dup`` parameter as long with the
+previous command:
+
+```sh
+./ss3d -a 1a5r_processed_renumbered.pdb -b 1ubq_processed_renumbered.pdb -o
+ss3d_1a5r_comp_1ubq.xvg -dup
+```
+
+[[/images/plot_ss3d_matrix_dup.jpg|ALT SS3D Mirror]]
 
 # Mapping the score value to the B-factor
 
