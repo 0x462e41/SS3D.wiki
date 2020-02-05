@@ -19,7 +19,7 @@ leaving only the first model present in the file using a text editor.
 
 Now, we need to align the tertiary structure of the proteins, and remove disordered and
 high RMSD portions of the proteins. There are several ways to achieve this, but for this
-tutorial, we use the Matchmaker tool from Chimera software.
+tutorial, we use the Matchmaker tool from [Chimera](https://www.cgl.ucsf.edu/chimera/) software.
 
 At the N-terminus, there is a highly disordered portion in SUMO-1, between the GLY-1 and
 TYR21. This portion is marked in green in the image below:
@@ -40,8 +40,9 @@ like the one in the image below:
 # Processing the pdb - Sequence alignment
 
 First step is to extract a fasta file from our edited pdb files. In the internet you can
-easily find online server that do this, or you can use some script available
-[here](https://github.com/kad-ecoli/pdb2fasta).
+easily find an online server that do this, or you can use some script available
+[here](https://github.com/kad-ecoli/pdb2fasta), or use the well known [Babel](http://openbabel.org/wiki/Main_Page)
+software.
 
 You should get this output for the SUMO-1 protein:
 
@@ -89,8 +90,11 @@ GLN2 from ``1ubq.pdb``, and GLY28 and GLN29 from ``1a5r.pdb``.
 
 There is just one more step before we be able to run SS3D, and that is to align the
 indexes after we had removed some residues. It is important because the program uses the
-index to pair the residues. One tool to accomplish is present in Gromacs, the ``-resnr``
-parameter present in ``editconf`` module.
+index to pair the residues. One tool to accomplish is present in [Gromacs](http://www.gromacs.org/),
+the ``-resnr`` parameter present in ``editconf`` module.
+
+> Note: Along with the code, there is a folder called "tutorial". It contains the pdb
+  files processed and renumbered, alowing it to right away be sent to the SS3D analysis.
 
 # Running the SS3D analysis
 
