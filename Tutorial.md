@@ -116,7 +116,7 @@ the third mapped to a color scale, you should obtain a plot like the one below:
 
 [[/images/plot_ss3d_matrix.jpg|ALT SS3D Matrix]]
 
-A quick way to mirror this array is to use the -dup parameter in conjunction with the
+A quick way to mirror this matrix is to use the ``-dup`` parameter in conjunction with the
 previous command:
 
 ```sh
