@@ -104,14 +104,14 @@ inside the folder:
 
 ```sh
 ./ss3d -a 1a5r_processed_renumbered.pdb -b 1ubq_processed_renumbered.pdb -o
-ss3d_1a5r_comp_1ubq.xvg
+ss3d_1a5r_comp_1ubq.xvg -norm
 ```
 
 As output, the SS3D software generates a text file with three columns, the first
 two being the indexes of the two Cα atoms in contact, and the third corresponding to the
 SS3D value between the two proteins. Smaller SS3D values indicate a lower similarity,
 and larger values correspond to a higher similarity around the particular contact. It is also
-possible to normalize the SS3D values to a 0-1 scale.
+possible to normalize the SS3D values to a 0-1 scale using the ``-norm`` parameter.
 
 # Generating a matrix visualization
 
@@ -126,7 +126,7 @@ previous command:
 
 ```sh
 ./ss3d -a 1a5r_processed_renumbered.pdb -b 1ubq_processed_renumbered.pdb -o
-ss3d_1a5r_comp_1ubq.xvg -dup
+ss3d_1a5r_comp_1ubq.xvg -norm -dup
 ```
 
 [[/images/plot_ss3d_matrix_dup.jpg|ALT SS3D Mirror]]
@@ -134,7 +134,8 @@ ss3d_1a5r_comp_1ubq.xvg -dup
 # Mapping the score value to the B-factor
 
 Another way to represent SS3D values is mapping them to the B-factor column of the pdb file
-(11th column), which can be colored by value by most protein structure visualization software.
+with the ``-bfac`` parameter, which can be colored by value by most protein structure
+visualization software.
 This representation effectively is beneficial for illustrating the correlation between
 similarity and protein structure-activity relationships:
 
